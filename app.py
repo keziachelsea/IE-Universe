@@ -31,7 +31,7 @@ if "user" not in st.session_state:
                 st.session_state.user = name
                 st.rerun()
             except Exception as err:
-                print(err)  # visible in Manage app > logs
+                print("DB ERROR:", err, flush=True)
                 st.error("Could not reach the database. Check the Secrets setup and the users table.")
     st.stop()
 
